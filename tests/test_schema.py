@@ -38,3 +38,10 @@ def test_duree_excessive(df):
     casse.loc[0, "duration"] = 8000
     with pytest.raises(pa.errors.SchemaErrors):
         validate_bank_data(casse)
+
+
+def test_campaign_trop_elevee(df):
+    casse = df.copy()
+    casse.loc[0, "campaign"] = 101
+    with pytest.raises(pa.errors.SchemaErrors):
+        validate_bank_data(casse)

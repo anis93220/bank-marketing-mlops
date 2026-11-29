@@ -37,3 +37,20 @@ def test_client_marie():
     features = build_features(df)
     attendu = (df["marital"] == "married").astype(int)
     assert features["client_marie"].equals(attendu)
+
+
+def test_nb_credits():
+    clients = pd.DataFrame({
+        "housing": ["no", "yes", "no", "yes"],
+        "loan": ["no", "no", "yes", "yes"],
+        "age": [25, 30, 40, 50],
+        "balance": [100, 200, 300, 400],
+        "pdays": [-1, -1, -1, -1],
+        "campaign": [1, 1, 1, 1],
+        "previous": [0, 0, 0, 0],
+        "marital": ["single", "married", "single", "married"],
+    })
+
+    features = build_features(clients)
+
+    assert features["nb_credits"].tolist() == [0, 1, 1, 2]

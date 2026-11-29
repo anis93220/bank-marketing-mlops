@@ -25,7 +25,7 @@ bank_schema = pa.DataFrameSchema(
             "jul", "aug", "sep", "oct", "nov", "dec",
         ])),
         "duration": pa.Column(int, pa.Check.in_range(0, 7200)),
-        "campaign": pa.Column(int, pa.Check.ge(1)),
+        "campaign": pa.Column(int, pa.Check.in_range(1, 100)),
         "pdays": pa.Column(int, pa.Check.ge(-1)),
         "previous": pa.Column(int, pa.Check.ge(0)),
         "poutcome": pa.Column(str, pa.Check.isin(["success", "failure", "other", "unknown"])),
@@ -37,4 +37,4 @@ bank_schema = pa.DataFrameSchema(
 
 def validate_bank_data(df):
     """Vérifie le contrat. Lève une erreur qui liste TOUS les problèmes."""
-    return bank_schema.validate(df, lazy=True)
+    return bank_schema.validate(df, lazy=True)  
