@@ -3,6 +3,7 @@ name = "bank-marketing-entrainement"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "mlflow>=3.18.0",
     "pandas>=3.1.1",
     "pandera>=0.36.0",
     "pyarrow>=26.0.1",
