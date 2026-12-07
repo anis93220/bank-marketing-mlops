@@ -33,6 +33,7 @@ def test_cible_inconnue(df):
     with pytest.raises(pa.errors.SchemaErrors):
         validate_bank_data(casse)
 
+
 def test_duree_excessive(df):
     casse = df.copy()
     casse.loc[0, "duration"] = 8000

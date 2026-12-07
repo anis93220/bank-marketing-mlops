@@ -9,7 +9,7 @@ def cout_metier(
     proba: ArrayLike,
     seuil: float,
     cout_appel: float = 5.0,
-    cout_manque: float = 50.0
+    cout_manque: float = 50.0,
 ) -> float:
     """Coût d'une campagne : on appelle les clients dont proba >= seuil."""
 
@@ -24,9 +24,7 @@ def cout_metier(
 
 
 def meilleur_seuil(
-    y_true: ArrayLike,
-    proba: ArrayLike,
-    seuils: Iterable[float]
+    y_true: ArrayLike, proba: ArrayLike, seuils: Iterable[float]
 ) -> tuple[float, float]:
     """Renvoie (seuil, coût) du seuil le moins cher parmi seuils."""
 
