@@ -37,3 +37,14 @@ Le meilleur k est 100, qui est la plus grande valeur testée avec StandardScaler
 ### 4. Pourquoi chercher les hyperparamètres uniquement sur le train ?
 
 On utilise le train pour apprendre et régler les modèles, la validation pour choisir le modèle et son seuil de décision, et le test pour mesurer ses performances finales sur des données jamais utilisées pour ces choix.
+
+
+## Comparaison des modèles avec MLflow
+
+### Quel modèle choisissons-nous et pourquoi ?
+
+Nous choisissons le modèle HGB car il possède le coût de validation le plus faible, avec 28 435 €. Il possède également le meilleur score CV PR-AUC, avec environ 0,426. C'est donc le modèle le plus intéressant pour la banque.
+
+### Pourquoi choisir sur cout_val et pas sur cout_test ?
+
+Les données de validation permettent de choisir le meilleur modèle. Les données de test doivent uniquement servir à évaluer ses performances finales sur des données non utilisées pour sa sélection. Cela permet d'éviter de biaiser les résultats.
