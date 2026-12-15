@@ -83,13 +83,26 @@ dépassent tous le seuil de 0,2. Il s'agit donc d'une dérive
 des données et non d'une erreur de conformité au contrat.
 
 
+### Question 3
 
+3. Pourquoi ne pas juger le nouveau modèle sur tout lot_3 ?
+
+Une partie du lot 3 est utilisée pour entraîner le nouveau modèle. Il faut donc utiliser uniquement l'autre moitié pour l'évaluer sur des données qu'il n'a jamais vues.
 
 ### Question 4
 
-On compare la distribution des variables age, balance
-et campaign du dernier lot avec celle de l'historique.
-On utilise le PSI pour mesurer cette différence.
-Une dérive est détectée si au moins un PSI dépasse 0,2.
-Les lots 1 et 2 ne présentent pas de dérive, contrairement
-au lot 3 qui présente une dérive sur les trois variables.
+4. Comment détecte-t-on la dérive ?
+
+On compare la distribution des variables age, balance et campaign entre l'historique et le dernier lot reçu grâce au PSI. Il y a dérive si au moins une variable possède un PSI supérieur à 0,2. Dans notre cas, seul le lot 3 présente une dérive.
+
+### Question 5
+
+5. Quand le nouveau modèle devient-il champion ?
+
+On compare un modèle entraîné uniquement sur l'historique avec un modèle entraîné également sur les nouvelles données. Les deux sont évalués sur la même moitié du dernier lot. Le nouveau modèle devient champion si son coût métier est inférieur. Dans notre cas, le coût passe de 43 945 € à 17 420 €.
+
+### Question 6
+
+6. Faut-il refaire la recherche des hyperparamètres à chaque réentraînement ?
+
+Le réentraînement utilise les hyperparamètres définis par défaut dans build_pipeline("hgb"), qui ne sont pas nécessairement ceux optimisés au TP3. Il n'est pas obligatoire de refaire la recherche à chaque réentraînement, car elle peut être coûteuse en temps de calcul. On peut la refaire lorsque les performances diminuent ou que les données changent fortement.
