@@ -52,6 +52,9 @@ Les données de validation permettent de choisir le meilleur modèle. Les donné
 
 ## TP4 - Registre de modèles
 
+## Partie 1
+
+
 ### 1. Pourquoi l'API de la séance 5 chargera-t-elle @champion, et non version 2 ?
 
 L'alias @champion permet de charger le meilleur modèle sélectionné sans modifier le code de l'API lorsqu'on change de version.
@@ -59,3 +62,34 @@ L'alias @champion permet de charger le meilleur modèle sélectionné sans modif
 ### 2. Pourquoi le challenger doit-il être un autre type de modèle ?
 
 Le challenger doit être différent du champion pour avoir une autre méthode de prédiction et une solution de secours si le champion devient moins performant.
+
+
+## Partie 3 
+
+### Question 1
+
+La variable month est exclue car elle est liée à la
+saisonnalité. Les lots correspondent à des périodes
+différentes. Il est donc normal que les mois changent.
+Cette variable pourrait provoquer de fausses alertes.
+
+### Question 2
+
+Dans notre implémentation, le contrat de données accepte
+le lot 3. Aucune règle de validation n'est violée.
+
+Cependant, les PSI des variables age, balance et campaign
+dépassent tous le seuil de 0,2. Il s'agit donc d'une dérive
+des données et non d'une erreur de conformité au contrat.
+
+
+
+
+### Question 4
+
+On compare la distribution des variables age, balance
+et campaign du dernier lot avec celle de l'historique.
+On utilise le PSI pour mesurer cette différence.
+Une dérive est détectée si au moins un PSI dépasse 0,2.
+Les lots 1 et 2 ne présentent pas de dérive, contrairement
+au lot 3 qui présente une dérive sur les trois variables.
