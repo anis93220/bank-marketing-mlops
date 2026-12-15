@@ -48,3 +48,14 @@ Nous choisissons le modèle HGB car il possède le coût de validation le plus f
 ### Pourquoi choisir sur cout_val et pas sur cout_test ?
 
 Les données de validation permettent de choisir le meilleur modèle. Les données de test doivent uniquement servir à évaluer ses performances finales sur des données non utilisées pour sa sélection. Cela permet d'éviter de biaiser les résultats.
+
+
+## TP4 - Registre de modèles
+
+### 1. Pourquoi l'API de la séance 5 chargera-t-elle @champion, et non version 2 ?
+
+L'alias @champion permet de charger le meilleur modèle sélectionné sans modifier le code de l'API lorsqu'on change de version.
+
+### 2. Pourquoi le challenger doit-il être un autre type de modèle ?
+
+Le challenger doit être différent du champion pour avoir une autre méthode de prédiction et une solution de secours si le champion devient moins performant.
