@@ -7,4 +7,9 @@ __pycache__/
 .ipynb_checkpoints/
 mlflow.db
 mlruns/
-mlartifacts/
+mlartifacts/lots_a_venir/
+rapport_derive.json
+
+lots_a_venir/
+
+donnees/lots/

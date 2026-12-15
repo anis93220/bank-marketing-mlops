@@ -52,6 +52,9 @@ Les données de validation permettent de choisir le meilleur modèle. Les donné
 
 ## TP4 - Registre de modèles
 
+## Partie 1
+
+
 ### 1. Pourquoi l'API de la séance 5 chargera-t-elle @champion, et non version 2 ?
 
 L'alias @champion permet de charger le meilleur modèle sélectionné sans modifier le code de l'API lorsqu'on change de version.
@@ -59,3 +62,47 @@ L'alias @champion permet de charger le meilleur modèle sélectionné sans modif
 ### 2. Pourquoi le challenger doit-il être un autre type de modèle ?
 
 Le challenger doit être différent du champion pour avoir une autre méthode de prédiction et une solution de secours si le champion devient moins performant.
+
+
+## Partie 3 
+
+### Question 1
+
+La variable month est exclue car elle est liée à la
+saisonnalité. Les lots correspondent à des périodes
+différentes. Il est donc normal que les mois changent.
+Cette variable pourrait provoquer de fausses alertes.
+
+### Question 2
+
+Dans notre implémentation, le contrat de données accepte
+le lot 3. Aucune règle de validation n'est violée.
+
+Cependant, les PSI des variables age, balance et campaign
+dépassent tous le seuil de 0,2. Il s'agit donc d'une dérive
+des données et non d'une erreur de conformité au contrat.
+
+
+### Question 3
+
+3. Pourquoi ne pas juger le nouveau modèle sur tout lot_3 ?
+
+Une partie du lot 3 est utilisée pour entraîner le nouveau modèle. Il faut donc utiliser uniquement l'autre moitié pour l'évaluer sur des données qu'il n'a jamais vues.
+
+### Question 4
+
+4. Comment détecte-t-on la dérive ?
+
+On compare la distribution des variables age, balance et campaign entre l'historique et le dernier lot reçu grâce au PSI. Il y a dérive si au moins une variable possède un PSI supérieur à 0,2. Dans notre cas, seul le lot 3 présente une dérive.
+
+### Question 5
+
+5. Quand le nouveau modèle devient-il champion ?
+
+On compare un modèle entraîné uniquement sur l'historique avec un modèle entraîné également sur les nouvelles données. Les deux sont évalués sur la même moitié du dernier lot. Le nouveau modèle devient champion si son coût métier est inférieur. Dans notre cas, le coût passe de 43 945 € à 17 420 €.
+
+### Question 6
+
+6. Faut-il refaire la recherche des hyperparamètres à chaque réentraînement ?
+
+Le réentraînement utilise les hyperparamètres définis par défaut dans build_pipeline("hgb"), qui ne sont pas nécessairement ceux optimisés au TP3. Il n'est pas obligatoire de refaire la recherche à chaque réentraînement, car elle peut être coûteuse en temps de calcul. On peut la refaire lorsque les performances diminuent ou que les données changent fortement.
